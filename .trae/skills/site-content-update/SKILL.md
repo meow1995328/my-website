@@ -99,7 +99,7 @@ changelog.md 模板：
 
 ### 4. 页面缓存破坏（如涉及 CSS/JS 变更）
 全站 28 个 HTML 页面的 `css/style.css?v=` 和 `js/script.js?v=` 必须**同步一起改**。
-当前版本号：`20261122a`（日期 + 序号）。用 Grep 批量查找后批量替换。
+当前版本号：`20261123e`（日期 + 序号）。用 Grep 批量查找后批量替换。
 
 页面内容（纯 HTML 文案/DOM）改动不需要刷版本号。
 
@@ -113,7 +113,7 @@ changelog.md 模板：
 | SEO 基础优化 | 28 页 `<title>` 与导航文案已不一致处对齐；补 `<meta name="description">`、Open Graph 标签；新增 `sitemap.xml` / `robots.txt` |
 | Cloudflare CDN | 域名 NS 改到 Cloudflare 加速国内访问，零备案。注意与 GitHub Pages 的自定义域 `CNAME` 共存配置 |
 | 移动端子页面入口 | 现在只能「先进板块首页再进子页」。可选方案：板块首页顶部快捷条 / 长按展开（提示性差）。用户目前选择**暂不动** |
-| 荣誉证书数据 | `honorsData` 只有 1 条，方向键切换形同空转，需补真实数据 |
+| 荣誉证书数据 | 已清理 `images/honors/` 下 12 个坏文件（图片接口鉴权失败返回的 JSON 被误存为 .jpg）和示例假数据；`honorsData` 现为空数组，页面自动显示「敬请期待」。等真实证书图（已打码、已去 EXIF）放入 `images/honors/`，按 `{ id, category, title, desc, image }` 补数据，`category` 取值：award / scholarship / competition / certification |
 | 付费内容 / 后端 | 手写笔记付费下载。结论：先走爱发电等平台（零开发、抽成 10%），不租服务器；等做内容矩阵时再上后端 + 国内服务器 + 备案 |
 
 ### ✅ 已完成

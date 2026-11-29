@@ -13,7 +13,7 @@
             }, 600);
         }
     </script>
-    <link rel="stylesheet" href="css/style.css?v=20261122b">
+    <link rel="stylesheet" href="css/style.css?v=20261127c">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/fuse.min.js"></script>
 </head>
@@ -59,6 +59,7 @@
         <div class="container">
             <div class="honor-filter">
                 <button class="filter-btn active" data-category="all">全部</button>
+                <button class="filter-btn" data-category="primary">小学</button>
                 <button class="filter-btn" data-category="award">奖状</button>
                 <button class="filter-btn" data-category="scholarship">奖学金</button>
                 <button class="filter-btn" data-category="competition">比赛</button>
@@ -78,15 +79,12 @@
 
     <!-- 图片弹窗 -->
     <div id="honorModal" class="honor-modal">
+        <!-- 关闭与切换按钮放在遮罩层直属，避免被内容的缩放入场动画带偏位置 -->
+        <button class="honor-modal-close" onclick="closeHonorModal()">&times;</button>
+        <div class="honor-modal-nav honor-modal-prev" onclick="prevHonor()">&#10094;</div>
+        <div class="honor-modal-nav honor-modal-next" onclick="nextHonor()">&#10095;</div>
         <div class="honor-modal-content">
-            <button class="honor-modal-close" onclick="closeHonorModal()">&times;</button>
-            <div class="honor-modal-nav honor-modal-prev" onclick="prevHonor()">&#10094;</div>
             <img id="honorModalImg" src="" alt="" class="honor-modal-img">
-            <div class="honor-modal-nav honor-modal-next" onclick="nextHonor()">&#10095;</div>
-            <div class="honor-modal-info">
-                <h3 id="honorModalTitle"></h3>
-                <p id="honorModalDesc"></p>
-            </div>
         </div>
     </div>
 
@@ -101,7 +99,7 @@
         <p>&copy; 2026 薛大侠 - 用心记录生活</p>
     </footer>
 
-    <script src="js/script.js?v=20261122b"></script>
+    <script src="js/script.js?v=20261127c"></script>
     <script>(function() {
     // PJAX换页后内联onclick需要全局可访问
     window.openHonorModal = openHonorModal;
@@ -110,11 +108,75 @@
     window.prevHonor = prevHonor;
 
         const honorsData = [
-            { id: 1, category: 'award', title: '小学三好学生', desc: '连续三年获得校级三好学生称号', image: 'images/honors/honor-001.jpg' }
+            {
+                id: 1,
+                categories: ['primary', 'competition'],
+                title: '计算竞赛优秀奖',
+                date: '2002 年 5 月',
+                school: '南湖中园小学',
+                desc: '小时候是人型计算机',
+                image: 'images/honors/2002-05_南湖中园小学_计算竞赛优秀奖_censored.jpg'
+            },
+            {
+                id: 2,
+                categories: ['primary', 'competition'],
+                title: '字词比赛优秀奖',
+                date: '2002 年 6 月',
+                school: '南湖中园小学',
+                desc: '认字量碾压同桌',
+                image: 'images/honors/2002-06_南湖中园小学_字词比赛优秀奖_censored.jpg'
+            },
+            {
+                id: 3,
+                categories: ['primary', 'award'],
+                title: '午睡表扬信',
+                date: '2003 年 11 月',
+                school: '南湖中园小学',
+                desc: '全班最安稳的睡神',
+                image: 'images/honors/2003-11-21_南湖中园小学_午睡表现好.jpg'
+            },
+            {
+                id: 4,
+                categories: ['primary', 'award'],
+                title: '听写优胜奖',
+                date: '2003 年 12 月',
+                school: '南湖中园小学',
+                desc: '听写时全班偷偷抄我',
+                image: 'images/honors/2003-12-09_南湖中园小学_听写优胜奖_censored.jpg'
+            },
+            {
+                id: 5,
+                categories: ['primary', 'award'],
+                title: '优秀少先队员',
+                date: '2004 年 1 月',
+                school: '南湖中园小学',
+                desc: '红领巾界最高荣誉',
+                image: 'images/honors/2004-01_南湖中园小学_优秀少先队员_censored.jpg'
+            },
+            {
+                id: 6,
+                categories: ['primary', 'award'],
+                title: '好儿童',
+                date: '2004 年 7 月',
+                school: '南湖中园小学',
+                desc: '德智体美劳小满贯',
+                image: 'images/honors/2004-07_南湖中园小学_好儿童_censored.jpg'
+            }
         ];
 
         let currentCategory = 'all';
         let currentHonorIndex = 0;
+
+        // 一条记录可属于多个分类（如「小学」+「比赛」）
+        function matchCategory(honor, category) {
+            if (category === 'all') return true;
+            const list = honor.categories || (honor.category ? [honor.category] : []);
+            return list.indexOf(category) !== -1;
+        }
+
+        function getFilteredHonors() {
+            return honorsData.filter(h => matchCategory(h, currentCategory));
+        }
 
         function initHonors() {
             renderHonors();
@@ -123,16 +185,30 @@
 
         function renderHonors() {
             const grid = document.getElementById('honorGrid');
-            const filtered = honorsData.filter(h => currentCategory === 'all' || h.category === currentCategory);
-            
+            const filtered = getFilteredHonors();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 3rem 1.5rem; text-align: center; background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.15); border-radius: 12px;">
+                        <div style="font-size: 3rem; opacity: 0.6;">🏆</div>
+                        <h2 style="margin: 0; color: rgba(255,255,255,0.75);">荣誉证书</h2>
+                        <p style="margin: 0; color: rgba(255,255,255,0.45);">内容筹备中，敬请期待～</p>
+                    </div>
+                `;
+                return;
+            }
+
             grid.innerHTML = filtered.map((honor, index) => `
                 <div class="honor-card" onclick="openHonorModal(${filtered.findIndex(h => h.id === honor.id)})">
                     <div class="honor-card-img">
                         <img src="${honor.image}" alt="${honor.title}" loading="lazy">
                     </div>
                     <div class="honor-card-info">
-                        <h4>${honor.title}</h4>
-                        <p>${honor.desc}</p>
+                        <div class="honor-card-head">
+                            <h4>${honor.title}</h4>
+                            <span class="honor-card-date">${honor.date || ''}</span>
+                        </div>
+                        <p class="honor-card-quote">“${honor.desc}”</p>
                     </div>
                 </div>
             `).join('');
@@ -150,13 +226,20 @@
         }
 
         function openHonorModal(index) {
-            const filtered = honorsData.filter(h => currentCategory === 'all' || h.category === currentCategory);
-            currentHonorIndex = index;
+            const filtered = getFilteredHonors();
             const honor = filtered[index];
-            
+            if (!honor) return;
+            currentHonorIndex = index;
+
             document.getElementById('honorModalImg').src = honor.image;
-            document.getElementById('honorModalTitle').textContent = honor.title;
-            document.getElementById('honorModalDesc').textContent = honor.desc;
+            document.getElementById('honorModalImg').alt = honor.title;
+
+            // 只有一张时隐藏左右切换箭头
+            const single = filtered.length <= 1;
+            document.querySelectorAll('.honor-modal-nav').forEach(nav => {
+                nav.style.display = single ? 'none' : '';
+            });
+
             document.getElementById('honorModal').classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -167,13 +250,13 @@
         }
 
         function prevHonor() {
-            const filtered = honorsData.filter(h => currentCategory === 'all' || h.category === currentCategory);
+            const filtered = getFilteredHonors();
             currentHonorIndex = (currentHonorIndex - 1 + filtered.length) % filtered.length;
             openHonorModal(currentHonorIndex);
         }
 
         function nextHonor() {
-            const filtered = honorsData.filter(h => currentCategory === 'all' || h.category === currentCategory);
+            const filtered = getFilteredHonors();
             currentHonorIndex = (currentHonorIndex + 1) % filtered.length;
             openHonorModal(currentHonorIndex);
         }

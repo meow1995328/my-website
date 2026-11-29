@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>服务中心 - 薛大侠</title>
-    <link rel="stylesheet" href="css/style.css?v=20261122b">
+    <link rel="stylesheet" href="css/style.css?v=20261127c">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/fuse.min.js"></script>
 </head>
@@ -45,53 +45,59 @@
     </header>
 
     <main class="main-content">
-        <div class="fh-grid">
-            <a href="resources-free.html" class="fh-card fh-card-resources-free">
-                <h3>🎁 免费资源库</h3>
-                <p>各类免费优质资源，包括学习资料、开发工具、设计素材等。</p>
+        <div class="service-grid">
+            <a href="resources-free.html" class="service-item" style="--c: #00d4ff;">
+                <div class="service-circle">🎁</div>
+                <div class="service-title">免费资源库</div>
+                <div class="service-desc">学习资料、开发工具、设计素材</div>
             </a>
 
-            <a href="resources-tools.html" class="fh-card fh-card-resources-tools">
-                <h3>🧰 实用工具箱</h3>
-                <p>精选好用的在线小工具，涵盖效率、设计、开发、生活等场景。</p>
+            <a href="resources-tools.html" class="service-item" style="--c: #b197fc;">
+                <div class="service-circle">🧰</div>
+                <div class="service-title">实用工具箱</div>
+                <div class="service-desc">精选在线小工具，效率与创作</div>
             </a>
 
-            <a href="resources-opensource.html" class="fh-card fh-card-resources-open">
-                <h3>🌟 开源项目汇总</h3>
-                <p>汇总优秀的开源项目，包括推荐项目和我参与贡献的开源项目。</p>
+            <a href="resources-opensource.html" class="service-item" style="--c: #ffd93d;">
+                <div class="service-circle">🌟</div>
+                <div class="service-title">开源项目汇总</div>
+                <div class="service-desc">优秀项目精选与我的开源贡献</div>
             </a>
 
-            <a href="resources-paid.html" class="fh-card fh-card-resources-paid">
-                <h3>💎 付费资源专栏</h3>
-                <p>精心制作的付费课程和筛选的优质付费资源，物有所值。</p>
+            <a href="resources-paid.html" class="service-item" style="--c: #ff6b9d;">
+                <div class="service-circle">💎</div>
+                <div class="service-title">付费资源专栏</div>
+                <div class="service-desc">精心制作的付费课程与资源</div>
             </a>
 
-            <a href="resources-links.html" class="fh-card fh-card-resources-links">
-                <h3>🔗 友情链接</h3>
-                <p>朋友的网站和优质站点推荐，欢迎申请友链交换。</p>
+            <a href="resources-links.html" class="service-item" style="--c: #10b981;">
+                <div class="service-circle">🔗</div>
+                <div class="service-title">友情链接</div>
+                <div class="service-desc">朋友的网站与优质站点推荐</div>
             </a>
 
-            <a href="resources-projects.html" class="fh-card fh-card-resources-5">
-                <h3>🛠️ 个人项目</h3>
-                <p>业余时间做的有趣小项目，包括工具开发、开源贡献等。</p>
-            </a>
-
-            <a href="#" class="fh-card fh-card-resources-6" style="opacity: 0.6;">
-                <h3>🤝 商务合作</h3>
-                <p>提供内容合作和技术咨询（待开放）</p>
+            <a href="resources-projects.html" class="service-item" style="--c: #f59e0b;">
+                <div class="service-circle">🛠️</div>
+                <div class="service-title">个人项目</div>
+                <div class="service-desc">业余做的小项目与工具开发</div>
             </a>
         </div>
 
-        <div class="container" style="margin-top: 1.5rem;">
+        <!-- 待开放服务统一沉到页面最后 -->
+        <div class="pending-head">
             <h2>⏳ 待开放服务</h2>
             <p>以下服务正在筹备中，敬请期待！</p>
         </div>
-        
-        <div class="modules-grid" style="opacity: 0.6;">
-            <a href="#" class="module-card" style="pointer-events: none;">
+
+        <div class="modules-grid pending-grid">
+            <div class="module-card">
+                <h3>🤝 商务合作</h3>
+                <p>提供内容合作和技术咨询（待开放）</p>
+            </div>
+            <div class="module-card">
                 <h3>💝 赞助打赏</h3>
                 <p>如果内容对你有帮助，欢迎通过赞助支持我持续创作。（待开放）</p>
-            </a>
+            </div>
         </div>
     </main>
 
@@ -103,7 +109,7 @@
         </div>
     </footer>
 
-    <script src="js/script.js?v=20261122b"></script>
+    <script src="js/script.js?v=20261127c"></script>
     <script src="js/pjax.js?v=20261116a"></script>
 </body>
 </html>

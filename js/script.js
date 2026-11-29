@@ -585,6 +585,12 @@ function initFhCardAnimation() {
  * 桌面端鼠标悬浮或键盘聚焦时由 CSS 展开，≤950px 不显示
  */
 const NAV_SUBMENUS = {
+    'index.html': [
+        ['最新创作', 'index.html#latest'],
+        ['快速导航', 'index.html#quick-nav'],
+        ['精选作品', 'index.html#featured'],
+        ['联系我', 'index.html#contact-section']
+    ],
     'about.html': [
         ['成长经历', 'about-growth.html'],
         ['职业经历', 'about-career.html'],
@@ -638,6 +644,22 @@ function initNavDropdowns() {
             return '<a class="nav-dropdown-link' + active + '" href="' + sub[1] + '">' + sub[0] + '</a>';
         }).join('');
         li.appendChild(panel);
+
+        // 首页下拉项指向页内板块：同页点击时平滑滚动，不走 PJAX 重新加载整页
+        panel.addEventListener('click', function (e) {
+            const a = e.target.closest('a[href]');
+            if (!a) return;
+            const target = new URL(a.getAttribute('href'), location.href);
+            if (target.pathname !== location.pathname || !target.hash) return;
+            const el = document.getElementById(target.hash.slice(1));
+            if (!el) return;
+            e.preventDefault();
+            const header = document.querySelector('.header');
+            const headerH = header ? header.offsetHeight : 48;
+            smoothScrollTo(window.scrollY + el.getBoundingClientRect().top - headerH - 20, 400);
+            history.pushState(history.state, '', target.hash);
+            if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        });
     });
 }
 

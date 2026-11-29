@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>站点信息 - 薛大侠</title>
-    <link rel="stylesheet" href="css/style.css?v=20261122b">
+    <link rel="stylesheet" href="css/style.css?v=20261127c">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/fuse.min.js"></script>
 </head>
@@ -47,35 +47,25 @@
 
     <!-- 主内容区域 -->
     <main class="main-content">
-        <div class="fh-grid">
-            <a href="site-info-changelog.html" class="fh-card fh-card-site-changelog">
-                <h3>📋 更新日志</h3>
-                <p>记录网站的主要更新内容，包括新功能、界面优化等。</p>
+        <div class="info-hex-row">
+            <a href="site-info-changelog.html" class="info-hex" style="--c: #00d4ff;">
+                <span class="info-hex-icon">📋</span>
+                <span class="info-hex-title">更新日志</span>
+                <span class="info-hex-desc">网站功能与内容变更</span>
             </a>
-            
-            <a href="site-info-subscribe.html" class="fh-card fh-card-site-subscribe">
-                <h3>📡 订阅服务</h3>
-                <p>通过RSS或邮件订阅第一时间获取最新内容更新。</p>
+
+            <a href="site-info-subscribe.html" class="info-hex" style="--c: #b197fc;">
+                <span class="info-hex-icon">📡</span>
+                <span class="info-hex-title">订阅服务</span>
+                <span class="info-hex-desc">RSS 与邮件订阅更新</span>
             </a>
-            
-            <a href="site-info-compliance.html" class="fh-card fh-card-site-compliance">
-                <h3>⚖️ 合规声明</h3>
-                <p>版权声明、隐私政策、免责声明及ICP备案等信息。</p>
-            </a>
-            
-            <a href="#" class="fh-card fh-card-site-4" style="opacity: 0.6;">
-                <h3>📊 站点统计</h3>
-                <p>访问量、文章数、活跃用户等数据统计（待开放）</p>
-            </a>
-            
-            <a href="#" class="fh-card fh-card-site-5" style="opacity: 0.6;">
-                <h3>📝 投稿指南</h3>
-                <p>欢迎投稿分享优质内容（待开放）</p>
-            </a>
-            
-            <a href="#" class="fh-card fh-card-site-6" style="opacity: 0.6;">
-                <h3>🔧 技术栈</h3>
-                <p>网站技术架构和开发工具介绍（待开放）</p>
+        </div>
+
+        <div class="info-hex-row">
+            <a href="site-info-compliance.html" class="info-hex" style="--c: #10b981;">
+                <span class="info-hex-icon">⚖️</span>
+                <span class="info-hex-title">合规声明</span>
+                <span class="info-hex-desc">版权 · 隐私 · 备案</span>
             </a>
         </div>
 
@@ -84,12 +74,33 @@
             <h3 class="ack-title">🙏 致谢</h3>
             <p class="ack-subtitle">感谢参与网站内部技术测试的朋友</p>
             <div class="ack-tags">
-                <span class="ack-tag">测试人员1</span>
-                <span class="ack-tag">测试人员2</span>
-                <span class="ack-tag">测试人员3</span>
-                <span class="ack-tag">测试人员4</span>
-                <span class="ack-tag">测试人员5</span>
+                <span class="ack-tag">江上渔者</span>
+                <span class="ack-tag">言覃🔥</span>
+                <span class="ack-tag">fengl</span>
+                <span class="ack-tag">yh</span>
+                <span class="ack-tag">萧卿</span>
                 <span class="ack-tag">测试人员6</span>
+            </div>
+        </div>
+
+        <!-- 待开放功能统一沉到页面最后 -->
+        <div class="pending-head">
+            <h2>⏳ 待开放功能</h2>
+            <p>以下功能正在筹备中，敬请期待！</p>
+        </div>
+
+        <div class="modules-grid pending-grid">
+            <div class="module-card">
+                <h3>📊 站点统计</h3>
+                <p>访问量、文章数、活跃用户等数据统计（待开放）</p>
+            </div>
+            <div class="module-card">
+                <h3>📝 投稿指南</h3>
+                <p>欢迎投稿分享优质内容（待开放）</p>
+            </div>
+            <div class="module-card">
+                <h3>🔧 技术栈</h3>
+                <p>网站技术架构和开发工具介绍（待开放）</p>
             </div>
         </div>
     </main>
@@ -103,7 +114,7 @@
         </div>
     </footer>
 
-    <script src="js/script.js?v=20261122b"></script>
+    <script src="js/script.js?v=20261127c"></script>
     <script src="js/pjax.js?v=20261116a"></script>
 </body>
 </html>

@@ -4250,8 +4250,8 @@ html.fh-transition-dissolve::view-transition-new(root) {
 
 .honor-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
 }
 
 .honor-card {
@@ -4269,15 +4269,20 @@ html.fh-transition-dissolve::view-transition-new(root) {
     border-color: rgba(255, 215, 0, 0.5);
 }
 
+/* 证书以横版 A4 为主，用 4:3 + contain 保证整张可见、不被裁切 */
 .honor-card-img {
-    aspect-ratio: 3/4;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .honor-card-img img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 0.3s ease;
 }
 
@@ -4286,19 +4291,41 @@ html.fh-transition-dissolve::view-transition-new(root) {
 }
 
 .honor-card-info {
-    padding: 0.8rem;
+    padding: 0.55rem 0.9rem 0.6rem;
+    text-align: center;
+    line-height: 1.45;
+}
+
+/* 第一行：奖项名 + 时间，纯白 */
+.honor-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-bottom: 0.12rem;
 }
 
 .honor-card-info h4 {
-    margin: 0 0 0.3rem 0;
-    font-size: 0.95rem;
-    color: var(--text-primary);
+    margin: 0;
+    min-width: 0;
+    font-size: 1.02rem;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.honor-card-info p {
+.honor-card-date {
+    flex: 0 0 auto;
+    font-size: 0.78rem;
+    color: #ffffff;
+}
+
+/* 第二行：简介，重点色 */
+.honor-card-info .honor-card-quote {
     margin: 0;
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+    font-size: 0.85rem;
+    color: var(--accent-color);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -4321,17 +4348,18 @@ html.fh-transition-dissolve::view-transition-new(root) {
 
 .honor-modal-content {
     position: relative;
-    max-width: 90%;
-    max-height: 90%;
+    max-width: 96vw;
+    max-height: 96vh;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 .honor-modal-close {
-    position: absolute;
-    top: -40px;
-    right: 0;
+    /* 大图铺满视口，关闭按钮固定在右上角，不随图片尺寸移动 */
+    position: fixed;
+    top: 20px;
+    right: 20px;
     background: rgba(255, 255, 255, 0.2);
     border: none;
     color: white;
@@ -4344,6 +4372,7 @@ html.fh-transition-dissolve::view-transition-new(root) {
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
+    z-index: 1010;
 }
 
 .honor-modal-close:hover {
@@ -4352,7 +4381,8 @@ html.fh-transition-dissolve::view-transition-new(root) {
 }
 
 .honor-modal-nav {
-    position: absolute;
+    /* 固定在视口两侧，避免大图铺满时箭头被挤出屏幕 */
+    position: fixed;
     top: 50%;
     transform: translateY(-50%);
     background: rgba(255, 255, 255, 0.2);
@@ -4367,6 +4397,7 @@ html.fh-transition-dissolve::view-transition-new(root) {
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
+    z-index: 1010;
 }
 
 .honor-modal-nav:hover {
@@ -4374,53 +4405,40 @@ html.fh-transition-dissolve::view-transition-new(root) {
 }
 
 .honor-modal-prev {
-    left: -70px;
+    left: 20px;
 }
 
 .honor-modal-next {
-    right: -70px;
+    right: 20px;
 }
 
 .honor-modal-img {
-    max-width: 100%;
-    max-height: 80vh;
-    border-radius: 8px;
+    max-width: 94vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    border-radius: 6px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 }
 
-.honor-modal-info {
-    margin-top: 1.5rem;
-    text-align: center;
-    color: white;
-}
-
-.honor-modal-info h3 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.5rem;
-}
-
-.honor-modal-info p {
-    margin: 0;
-    font-size: 1rem;
-    color: var(--text-secondary);
+/* 荣誉证书是纯大图弹窗，右上角已有关闭按钮，隐藏底部关闭按钮避免压住证书 */
+.honor-modal .modal-close-footer {
+    display: none;
 }
 
 @media (max-width: 900px) {
     .honor-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 768px) {
-    .honor-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
     .honor-modal-nav {
         display: none;
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
     .honor-grid {
         grid-template-columns: 1fr;
     }
@@ -5338,6 +5356,188 @@ html.fh-transition-dissolve::view-transition-new(root) {
     .moment-modal-content,
     .collection-detail .container {
         transform: none !important;
+    }
+}
+
+/* ============================================
+   服务中心：圆形入口
+   圆形只承担图标，不装正文，因此描述完整保留在圆下方
+   颜色由各条目内联 --c 指定
+   ============================================ */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4rem 1.5rem;
+    justify-items: center;
+    padding: 0.8rem 0 0.4rem;
+}
+
+.service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.7rem;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-circle {
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 3.9rem;
+    background: radial-gradient(circle at 32% 26%,
+        color-mix(in srgb, var(--c) 26%, transparent),
+        rgba(255, 255, 255, 0.03));
+    border: 1.5px solid color-mix(in srgb, var(--c) 52%, transparent);
+    box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.022),
+                0 14px 34px -14px var(--c);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-item:hover .service-circle {
+    transform: translateY(-5px);
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 13%, transparent),
+                0 20px 44px -14px var(--c);
+}
+
+.service-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.service-item:hover .service-title {
+    color: var(--c);
+}
+
+.service-desc {
+    width: 100%;
+    max-width: 220px;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   站点信息：六边形蜂巢
+   宽高比 1 : 1.1547，保证正六边形
+   ============================================ */
+.info-hex-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.info-hex-row + .info-hex-row {
+    margin-top: -78px; /* 咬合下一行：上移约 26% 高度，压住上一行底角 */
+}
+
+.info-hex {
+    width: 260px;
+    height: 300px;
+    padding: 0 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: linear-gradient(160deg,
+        color-mix(in srgb, var(--c) 50%, #131317),
+        #131317);
+    transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.info-hex:hover {
+    transform: scale(1.05);
+    filter: brightness(1.18);
+}
+
+.info-hex-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.info-hex-title {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.info-hex-desc {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+/* 待开放区：统一沉到页面最后，弱化处理 */
+.pending-head {
+    margin-top: 1.5rem;
+}
+
+.pending-head h2 {
+    margin-bottom: 0.35rem;
+}
+
+.pending-head p {
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
+.pending-grid {
+    opacity: 0.6;
+}
+
+.pending-grid .module-card {
+    pointer-events: none;
+}
+
+@media (max-width: 760px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.8rem 1rem;
+    }
+    .service-circle {
+        width: 124px;
+        height: 124px;
+        font-size: 3rem;
+    }
+    .service-title {
+        font-size: 0.85rem;
+    }
+    .info-hex {
+        width: 168px;
+        height: 194px;
+        padding: 0 16px;
+    }
+    .info-hex-row + .info-hex-row {
+        margin-top: -50px;
+    }
+    .info-hex-desc {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .info-hex {
+        width: 144px;
+        height: 166px;
+    }
+    .info-hex-row + .info-hex-row {
+        margin-top: -43px;
+    }
+    .info-hex-icon {
+        font-size: 1.7rem;
+    }
+    .info-hex-title {
+        font-size: 0.78rem;
     }
 }
 
