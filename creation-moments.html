@@ -45,6 +45,7 @@
         .moment-images.single { grid-template-columns: 1fr; }
         .moment-images.double { grid-template-columns: 1fr 1fr; }
         .moment-images.triple { grid-template-columns: 1fr 1fr 1fr; }
+        .moment-images.quad { grid-template-columns: 1fr 1fr; }
 
         .moment-images img,
         .moment-placeholder {
@@ -57,8 +58,10 @@
         .moment-images.single .moment-placeholder { aspect-ratio: 4/3; }
         .moment-images.double img,
         .moment-images.triple img,
+        .moment-images.quad img,
         .moment-images.double .moment-placeholder,
-        .moment-images.triple .moment-placeholder { aspect-ratio: 1/1; }
+        .moment-images.triple .moment-placeholder,
+        .moment-images.quad .moment-placeholder { aspect-ratio: 1/1; }
 
         .moment-placeholder {
             display: flex;
@@ -489,6 +492,44 @@
 
         const moments = [
             {
+                id: 'm-20260401',
+                images: [
+                    { src: 'images/moments/20260401_马家堡a.jpg' },
+                    { src: 'images/moments/20260401_马家堡b.jpg' },
+                    { src: 'images/moments/20260401_马家堡c.jpg' },
+                    { src: 'images/moments/20260401_马家堡d.jpg' }
+                ],
+                text: '马家堡春日美景——工作再忙，也别错过楼下悄然盛开的春天🌸',
+                date: '2026年4月',
+                location: '马家堡',
+                tags: ['📷 日常']
+            },
+            {
+                id: 'm-20260210',
+                images: [
+                    { src: 'images/moments/20260210_喜萌食堂a.jpg' },
+                    { src: 'images/moments/20260210_喜萌食堂b.jpg' },
+                    { src: 'images/moments/20260210_喜萌食堂c.jpg' }
+                ],
+                text: '顺心顺意，马年大吉，喜萌食堂美食节开动！',
+                date: '2026年2月',
+                location: '喜萌食堂',
+                tags: ['📷 日常']
+            },
+            {
+                id: 'm-20260103',
+                images: [
+                    { src: 'images/moments/20260103_望京a.jpg' },
+                    { src: 'images/moments/20260103_望京b.jpg' },
+                    { src: 'images/moments/20260103_望京c.jpg' },
+                    { src: 'images/moments/20260103_望京d.jpg' }
+                ],
+                text: '新的一年在望京，享受美食与冬日的暖阳~',
+                date: '2026年1月',
+                location: '望京',
+                tags: ['📷 日常']
+            },
+            {
                 id: 'm-20260124',
                 images: [
                     { src: 'images/moments/20260124_望京西a.jpg' },
@@ -572,7 +613,7 @@
 
             columns.innerHTML = filtered.map(m => {
                 const count = m.images.length;
-                const gridClass = count === 1 ? 'single' : count === 2 ? 'double' : 'triple';
+                const gridClass = count === 1 ? 'single' : count === 2 ? 'double' : count === 3 ? 'triple' : 'quad';
                 const imgsHtml = m.images.map(renderImageItem).join('');
                 const tagsHtml = (m.tags || []).map(t => `<span>${t}</span>`).join('');
 

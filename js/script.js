@@ -90,11 +90,11 @@ window.addEventListener('pageshow', function(e) {
 });
 
 /**
- * 重新触发 fh-card / ack-tag 弹入动画
+ * 重新触发 fh-card / ack-tag / service-item / info-hex 弹入动画
  * 用短延时清除 animation → 强制 reflow → 重新加 animation
  */
 function replayFhCardAnimation() {
-    const cards = document.querySelectorAll('.fh-card, .ack-tag');
+    const cards = document.querySelectorAll('.fh-card, .ack-tag, .service-item, .info-hex');
     if (cards.length === 0) return;
 
     // 先移除动画
@@ -606,8 +606,7 @@ const NAV_SUBMENUS = {
         ['读书笔记', 'creation-reading.html'],
         ['视频作品', 'creation-videos.html'],
         ['经典语录', 'creation-quotes.html'],
-        ['干货分享', 'creation-articles.html'],
-        ['活动记录', 'creation-events.html']
+        ['干货分享', 'creation-articles.html']
     ],
     'resources.html': [
         ['免费资源', 'resources-free.html'],

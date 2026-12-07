@@ -5541,3 +5541,53 @@ html.fh-transition-dissolve::view-transition-new(root) {
     }
 }
 
+/* ============================================
+   服务中心 / 站点信息：模块卡片弹入动画
+   复用 .fh-card 的 fhCardPop（同一缓动、时长与错峰节奏），不另起一套
+   用 backwards 填充：等待期先停在起始帧，动画结束后交回 :hover 过渡
+   （若用 forwards，会盖住 .info-hex:hover 的缩放）
+   仅做 transform / opacity，不改布局，因此不会推挤或遮挡原有内容
+   ============================================ */
+.service-item,
+.info-hex {
+    animation: fhCardPop 0.57s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+/* 错峰延迟：与 .fh-card 一致（0.05s 起步、0.08s 间隔） */
+.service-item:nth-child(1) { animation-delay: 0.05s; }
+.service-item:nth-child(2) { animation-delay: 0.13s; }
+.service-item:nth-child(3) { animation-delay: 0.21s; }
+.service-item:nth-child(4) { animation-delay: 0.29s; }
+.service-item:nth-child(5) { animation-delay: 0.37s; }
+.service-item:nth-child(6) { animation-delay: 0.45s; }
+
+/* 六边形分两行，延迟按视觉顺序跨行延续，而不是每行重新从 0 开始 */
+.info-hex-row:nth-child(1) .info-hex:nth-child(1) { animation-delay: 0.05s; }
+.info-hex-row:nth-child(1) .info-hex:nth-child(2) { animation-delay: 0.13s; }
+.info-hex-row:nth-child(2) .info-hex:nth-child(1) { animation-delay: 0.21s; }
+
+/* 移动端降级：缩短时长、压缩错峰，减少等待与动效负担 */
+@media (max-width: 760px) {
+    .service-item,
+    .info-hex {
+        animation-duration: 0.42s;
+    }
+    .service-item:nth-child(1),
+    .info-hex-row:nth-child(1) .info-hex:nth-child(1) { animation-delay: 0.03s; }
+    .service-item:nth-child(2),
+    .info-hex-row:nth-child(1) .info-hex:nth-child(2) { animation-delay: 0.08s; }
+    .service-item:nth-child(3),
+    .info-hex-row:nth-child(2) .info-hex:nth-child(1) { animation-delay: 0.13s; }
+    .service-item:nth-child(4) { animation-delay: 0.18s; }
+    .service-item:nth-child(5) { animation-delay: 0.23s; }
+    .service-item:nth-child(6) { animation-delay: 0.28s; }
+}
+
+/* 尊重系统「减少动态效果」：直接落到最终态，不做缩放位移 */
+@media (prefers-reduced-motion: reduce) {
+    .service-item,
+    .info-hex {
+        animation: none;
+    }
+}
+

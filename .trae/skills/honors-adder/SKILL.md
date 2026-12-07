@@ -59,21 +59,9 @@ ls -lat images/honors/*.jpg | head -1
 }
 ```
 
-### 4. 刷新 28 页缓存版本号
+### 4. 缓存版本号（默认不改）
 
-全局替换 `css/style.css?v=旧版本` 和 `js/script.js?v=旧版本`，新版本号格式 `YYYYMMDDX`（日期 + a/b/c...）。用 Python 脚本批量替换，**不要用 sed -i**（macOS 下会产生冗余文件）：
-
-```python
-import glob
-old, new = '?v=旧版本', '?v=新版本'
-for f in glob.glob('*.html'):
-    s = open(f, encoding='utf-8').read()
-    n = s.replace(old, new)
-    if n != s:
-        open(f, 'w', encoding='utf-8').write(n)
-# 校验无残留
-assert not any('旧版本' in open(f).read() for f in glob.glob('*.html'))
-```
+默认**不修改** CSS/JS 的 `?v=` 参数，改完直接提交即可（GitHub Pages 静态资源默认 `Cache-Control: max-age=600`，十分钟后自然回源）。只有需要让所有浏览器立刻作废旧缓存时才批量替换，规则见 `.trae/skills/site-content-update/SKILL.md` 任务 B 第 4 步。
 
 ### 5. 截图验证
 
