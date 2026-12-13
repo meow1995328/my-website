@@ -2131,48 +2131,50 @@ li {
    ============================================ */
 .side-nav {
     position: fixed;              /* 固定定位 */
-    left: 8px;                   /* 距离左侧8px */
-    top: 50%;                    /* 距离顶部50% */
+    left: 10px;                  /* 距离左侧10px */
+    top: calc(50% + var(--header-h, 48px) / 2); /* 相对 header 以下的可用区域居中，而非整个视口 */
     transform: translateY(-50%); /* 垂直居中 */
     z-index: 100;                /* 层级：100 */
     display: flex;               /* 弹性布局 */
     flex-direction: column;      /* 垂直排列 */
-    gap: 0.8rem;                /* 间距：0.8rem */
-    background: rgba(0, 0, 0, 0.5); /* 背景：半透明黑色 */
-    border-radius: 8px;         /* 圆角：8px */
-    padding: 0.5rem 0.2rem;     /* 内边距：0.5rem 0.2rem */
-    border: 1px solid rgba(255, 255, 255, 0.1); /* 边框：白色极淡 */
-    backdrop-filter: blur(10px); /* 模糊效果：10px */
+    gap: 6px;                    /* 条目间距 */
+    background: rgba(15, 23, 42, 0.72); /* 背景：深色玻璃，提高不透明度更醒目 */
+    border-radius: 12px;         /* 圆角：12px */
+    padding: 10px 5px;           /* 内边距 */
+    border: 1px solid rgba(148, 163, 184, 0.28); /* 边框：稍亮的描边 */
+    backdrop-filter: blur(12px); /* 模糊效果：12px */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); /* 投影：增强浮起感 */
 }
 
 .side-nav-item {
     display: flex;              /* 弹性布局 */
     align-items: center;        /* 垂直居中 */
     justify-content: center;    /* 水平居中 */
-    width: 30px;               /* 宽度：30px */
-    height: 80px;              /* 高度：80px */
-    color: rgba(255, 255, 255, 0.5); /* 文字颜色：半透明 */
+    width: 34px;               /* 宽度：34px，一列竖排文字 */
+    min-height: 76px;          /* 最小高度：容纳 4 个竖排字即可 */
+    padding: 6px 0;            /* 上下留白 */
+    color: rgba(226, 232, 240, 0.9); /* 文字颜色：亮灰，更清晰 */
     text-decoration: none;      /* 去掉下划线 */
-    font-size: 0.7rem;         /* 字体大小：0.7rem */
-    border-radius: 4px;        /* 圆角：4px */
-    transition: all 0.3s ease; /* 过渡动画：0.3秒 */
+    font-size: 0.72rem;        /* 字体大小：0.72rem */
+    font-weight: 500;          /* 字重：中等，提升可读性 */
+    border-radius: 6px;        /* 圆角：6px */
+    transition: all 0.25s ease; /* 过渡动画 */
     writing-mode: vertical-rl;     /* 文字竖向排列：从右到左 */
     text-orientation: upright;     /* 文字方向：直立 */
-    letter-spacing: 0.05em;        /* 字间距：0.05em */
+    letter-spacing: 0.12em;        /* 字间距 */
+    white-space: nowrap;           /* 强制单列，禁止文字折成第二列 */
 }
 
 .side-nav-item:hover {
     color: #ffffff;                     /* 悬停文字：白色 */
-    background: rgba(255, 255, 255, 0.1); /* 悬停背景：白色半透明 */
-    width: 34px;                       /* 悬停宽度：34px */
+    background: rgba(255, 255, 255, 0.14); /* 悬停背景：白色半透明 */
 }
 
 .side-nav-item.active {
     color: #00d4ff;                     /* 激活文字：青色 */
-    background: rgba(0, 212, 255, 0.15); /* 激活背景：青色半透明 */
+    background: rgba(0, 212, 255, 0.18); /* 激活背景：青色半透明 */
     font-weight: 600;                   /* 激活字体：半粗 */
-    width: 34px;                        /* 激活宽度：34px */
-    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3); /* 激活阴影：青色发光 */
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.3); /* 激活阴影：青色发光 */
 }
 
 /* ============================================
@@ -3314,6 +3316,44 @@ html.fh-transition-dissolve::view-transition-new(root) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+/* ========== 弹窗多图画廊 ========== */
+.family-modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    padding: 0 2rem 2rem;
+}
+
+.family-modal-gallery figure {
+    margin: 0;
+}
+
+.family-modal-gallery:empty {
+    display: none;
+}
+
+.family-modal-gallery img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+.family-modal-gallery figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+@media (max-width: 700px) {
+    .family-modal-gallery {
+        grid-template-columns: 1fr;
+        padding: 0 1rem 1.5rem;
+    }
 }
 
 /* ========== 弹窗信息区域 ========== */

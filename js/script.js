@@ -805,8 +805,6 @@ const familyData = {
         subtitle: '网站作者 · 热爱生活与技术',
         birth: '🐣 出生于199X年',
         status: '💪 现役',
-        image: 'images/family-me.jpg',
-        fallbackImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20portrait%20of%20a%20young%20Chinese%20man%20developer%20modern%20style%20confident%20smile&image_size=landscape_16_9',
         story: '大家好，我是本站作者 XueXue！\n我是一名标准的斜杠青年，对生活始终保有热忱，兴趣涉猎很广。工作之外，我爱打乒乓球，闲暇时看电影、玩游戏、照料宠物；也痴迷科学与技术，总忍不住动手折腾各类技术项目。这个网站是属于我的一方小天地，用来随手记录生活碎片、所思所想，存放所有热爱与探索。',
         memories: [
             '小时候梦想成为天文学家，参加天文学奥林匹克竞赛。',
@@ -820,8 +818,6 @@ const familyData = {
         subtitle: '亲切热情的家庭主妇',
         birth: '出生于196X年',
         status: '❤️ 健在',
-        image: 'images/family-mom.jpg',
-        fallbackImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=warm%20portrait%20of%20a%20kind%20middle-aged%20Chinese%20woman%20with%20gentle%20smile%20soft%20lighting%20home%20setting&image_size=landscape_16_9',
         story: '妈妈是家里的核心C位，她用无尽的爱和关怀守护着家庭。\n妈妈技能树两大王牌技能：厨艺与牌技。厨艺方面堪称中国民间食神，总是能创造并烹饪出绝美的佳肴美馔，烧出可称之为惊天地泣鬼神的绝顶菜式。社交版局这块更是高手，凭借过人的口才，把整个小区一众中年好友集结起来，牌局常年不断。\n妈妈还是我个人成长和个人事业之路上最坚实的后盾！感谢她一直以来的付出和支持！',
         memories: [
             '小时候经常带我吃麦当劳奖励我。',
@@ -835,8 +831,6 @@ const familyData = {
         subtitle: '聪明绝顶的劳动帅哥',
         birth: '出生于196X年',
         status: '❤️ 健在',
-        image: 'images/family-dad.png',
-        fallbackImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=portrait%20of%20a%20kind%20middle-aged%20Chinese%20man%20wearing%20glasses%20professional%20business%20attire%20warm%20smile&image_size=landscape_16_9',
         story: '爸爸是家里的妥妥的智力担当。\n身为小区里的乒乓球队队长，有着高深莫测的技术水平，传说在巅峰时期可以在脑海中和瓦尔德内尔对战，打得有来有回。除了乒乓球，他的围棋功底同样厉害。\n至于我身上这点幽默细胞，大概率遗传自爸爸。',
         memories: [
             '给我过生日买游戏机带我放风筝',
@@ -850,8 +844,11 @@ const familyData = {
         subtitle: '仓鼠 · 已去吱星',
         birth: '🐣 出生于2022年8月',
         status: '💔 2023年11月去世',
-        image: 'images/pet-haohao.jpg',
-        fallbackImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20syrian%20hamster%20golden%20color%20fluffy%20sitting%20in%20a%20hamster%20house%20soft%20lighting&image_size=landscape_16_9',
+        images: [
+            { src: 'images/family/family-haohao1.jpg', caption: '刚到家那几天，总把木屑堆当堡垒，躲在里面偷偷打量这个世界。' },
+            { src: 'images/family/family-haohao2.jpg', caption: '天一冷就把自己埋进棉花窝，只露出一双黑亮的眼睛。' },
+            { src: 'images/family/family-haohao3.jpg', caption: '夜里跑轮跑得最欢，白天干脆瘫在轮子里睡回笼觉。' }
+        ],
         story: '小耗耗是一只紫仓仓鼠，也是我的第一只宠物。\n捧在手心软乎乎的，活像一小团糯米团子。我们给它安排了超大鼠笼别墅加豪华跑轮，小家伙每天乐此不疲，在里面不停"健身"。\n性格温顺安静，一点不闹腾。很感谢小耗耗，陪我走过了448天。',
         memories: [
             '第一次带回家时只有鸡蛋大小',
@@ -865,8 +862,14 @@ const familyData = {
         subtitle: '仓鼠 · 已去吱星',
         birth: '🐣 出生于2023年11月',
         status: '💔 2025年10月去世',
-        image: 'images/pet-maodou.jpg',
-        fallbackImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20syrian%20hamster%20light%20brown%20color%20eating%20sunflower%20seed%20adorable%20soft%20lighting&image_size=landscape_16_9',
+        images: [
+            { src: 'images/family/family-maodou1.jpg', caption: '刚到家的毛豆，缩在跑轮底下的木屑堆里，怯生生地打量新家。' },
+            { src: 'images/family/family-maodou2.jpg', caption: '混熟之后最爱爬上笼顶，趴着巡视自己的小领地。' },
+            { src: 'images/family/family-maodou3.jpg', caption: '一听见动静就站起来扒住栏杆，满脸写着「有吃的吗」。' },
+            { src: 'images/family/family-maodou4.jpg', caption: '被捧在手心也毫不认生，摊成一条鼠饼随便看。' },
+            { src: 'images/family/family-maodou5.jpg', caption: '最爱窝在腿上，被一只手轻轻罩着就特别安心。' },
+            { src: 'images/family/family-maodou6.jpg', caption: '垫张纸巾就能乖乖趴着，摸头也不躲。' }
+        ],
         story: '毛豆，是耗耗离开之后，家里迎来的第二只仓鼠 —— 一只浅棕与白毛相间的金丝熊。它顺利继承了耗耗留下的豪华鼠笼别墅与大号跑轮。小家伙最爱到处攀爬探索，一举一动都软萌可爱。',
         memories: [
             '长得真的很像一只小熊',
@@ -879,8 +882,12 @@ const familyData = {
         subtitle: '猫咪 · 现役',
         birth: '🐣 出生于2025年',
         status: '❤️ 健康活泼',
-        image: 'images/pet-caidou.jpg',
-        fallbackImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20calico%20cat%20tri-color%20fluffy%20kitten%20curled%20up%20relaxing%20warm%20home%20setting&image_size=landscape_16_9',
+        images: [
+            { src: 'images/family/family-caidou1.jpg', caption: '到家第一天，还待在运输小笼里，就已经睁着圆眼睛到处看了。' },
+            { src: 'images/family/family-caidou2.jpg', caption: '被轻轻托起来也不挣扎，一双灰蓝色眼睛好奇地打量。' },
+            { src: 'images/family/family-caidou3.jpg', caption: '熟悉新环境后，最爱蜷在软乎乎的地方歪头看人。' },
+            { src: 'images/family/family-caidou4.jpg', caption: '困了就睡进小窝，脑袋搭在窝沿上，怎么拍都不醒。' }
+        ],
         story: '彩豆是我现在的宠物，一只虎斑串串小猫咪。2025 年国庆，我们在延庆永宁古城的地摊上，花100元把它带回了家。刚来的时候才一个多月，小小的一团，萌得不行。如今已经长成一只颜值出众的大猫咪，一双蓝眼睛格外帅气。小家伙最大的特点就是嘴馋，日常主线任务：啃零食、睡大觉，兴致来了就在屋里疯跑。作为家里的小少爷，全家都宠着它，给我们的生活添了好多欢乐。',
         memories: [
             '买回来5天就生病了，误以为是星期猫',
@@ -915,10 +922,32 @@ function initFamilyModal() {
             
             if (!data) return;
 
-            modalImg.src = data.image;
-            modalImg.onerror = function() {
-                this.src = data.fallbackImage;
-            };
+            // 图片：多图走画廊，单图走大图，都没有则隐藏
+            const imgWrap = modalImg.closest('.family-modal-img');
+            const gallery = document.getElementById('modalGallery');
+            if (data.images && data.images.length) {
+                imgWrap.style.display = 'none';
+                modalImg.onerror = null;
+                modalImg.removeAttribute('src');
+                gallery.style.display = '';
+                gallery.innerHTML = data.images.map(item =>
+                    `<figure><img loading="lazy" src="${item.src}" alt="${item.caption}"><figcaption>${item.caption}</figcaption></figure>`
+                ).join('');
+            } else if (data.image) {
+                gallery.style.display = 'none';
+                gallery.innerHTML = '';
+                imgWrap.style.display = '';
+                modalImg.onerror = function() {
+                    this.src = data.fallbackImage;
+                };
+                modalImg.src = data.image;
+            } else {
+                gallery.style.display = 'none';
+                gallery.innerHTML = '';
+                modalImg.onerror = null;
+                modalImg.removeAttribute('src');
+                imgWrap.style.display = 'none';
+            }
             modalTitle.textContent = data.title;
             modalSubtitle.textContent = data.subtitle;
             modalBirth.textContent = data.birth;

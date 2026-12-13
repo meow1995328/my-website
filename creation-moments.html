@@ -9,25 +9,26 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
         .moments-columns {
-            columns: 3;
-            column-gap: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
             padding: 1rem 0;
         }
 
-        @media (max-width: 900px) {
-            .moments-columns { columns: 2; }
-        }
-        @media (max-width: 600px) {
-            .moments-columns { columns: 1; }
+        /* 每列独立堆叠，卡片高度不同也不留空 */
+        .moments-col {
+            flex: 1 1 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
         }
 
         .moment-card {
-            break-inside: avoid;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
             padding: 0.9rem;
-            margin-bottom: 1.2rem;
             cursor: pointer;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
@@ -517,6 +518,18 @@
                 tags: ['📷 日常']
             },
             {
+                id: 'm-20260124',
+                images: [
+                    { src: 'images/moments/20260124_望京西a.jpg' },
+                    { src: 'images/moments/20260124_望京西b.jpg' },
+                    { src: 'images/moments/20260124_望京西c.jpg' }
+                ],
+                text: '建了N年的望京西交通枢纽终于完工了！大气又漂亮！以后大家来找我玩更方便了！😄',
+                date: '2026年1月',
+                location: '望京西',
+                tags: ['📷 日常']
+            },
+            {
                 id: 'm-20260103',
                 images: [
                     { src: 'images/moments/20260103_望京a.jpg' },
@@ -530,18 +543,6 @@
                 tags: ['📷 日常']
             },
             {
-                id: 'm-20260124',
-                images: [
-                    { src: 'images/moments/20260124_望京西a.jpg' },
-                    { src: 'images/moments/20260124_望京西b.jpg' },
-                    { src: 'images/moments/20260124_望京西c.jpg' }
-                ],
-                text: '建了N年的望京西交通枢纽终于完工了！大气又漂亮！以后大家来找我玩更方便了！😄',
-                date: '2026年1月',
-                location: '望京西',
-                tags: ['📷 日常']
-            },
-            {
                 id: 'm-20260102',
                 images: [
                     { src: 'images/moments/20260102_神泉峡a.jpg' },
@@ -552,43 +553,6 @@
                 date: '2026年1月',
                 location: '神泉峡',
                 tags: ['📷 日常']
-            },
-            {
-                id: 'm-1',
-                images: [
-                    { type: 'placeholder', gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', icon: '📷' }
-                ],
-                text: '占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字。',
-                date: '2026-08-25',
-                tags: ['📷 日常']
-            },
-            {
-                id: 'm-2',
-                images: [
-                    { type: 'placeholder', gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', icon: '📷' },
-                    { type: 'placeholder', gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', icon: '📷' }
-                ],
-                text: '占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字。',
-                date: '2026-08-26',
-                tags: ['📷 日常']
-            },
-            {
-                id: 'm-3',
-                images: [
-                    { type: 'placeholder', gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', icon: '🐾' }
-                ],
-                text: '占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字。',
-                date: '2026-08-27',
-                tags: ['🐾 萌宠']
-            },
-            {
-                id: 'm-4',
-                images: [
-                    { type: 'placeholder', gradient: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)', icon: '🏆' }
-                ],
-                text: '占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字占位文字。',
-                date: '2026-08-28',
-                tags: ['🏆 成就']
             }
         ];
 
@@ -605,20 +569,45 @@
             return `<img src="${img.src}" alt="" loading="lazy">`;
         }
 
+        function getColumnCount() {
+            if (window.matchMedia('(max-width: 600px)').matches) return 1;
+            if (window.matchMedia('(max-width: 900px)').matches) return 2;
+            return 3;
+        }
+
+        let currentCategory = 'all';
+        let currentColumnCount = 0;
+
         function renderMoments(category = 'all') {
-            const columns = document.getElementById('momentsColumns');
+            currentCategory = category;
+            const container = document.getElementById('momentsColumns');
+            if (!container) return;
             const filtered = category === 'all'
                 ? moments
                 : moments.filter(m => (m.tags || []).some(t => t === category));
 
-            columns.innerHTML = filtered.map(m => {
+            // 按当前屏宽重建列容器
+            const columnCount = getColumnCount();
+            currentColumnCount = columnCount;
+            container.innerHTML = '';
+            const cols = [];
+            for (let i = 0; i < columnCount; i++) {
+                const col = document.createElement('div');
+                col.className = 'moments-col';
+                container.appendChild(col);
+                cols.push(col);
+            }
+
+            filtered.forEach(m => {
                 const count = m.images.length;
                 const gridClass = count === 1 ? 'single' : count === 2 ? 'double' : count === 3 ? 'triple' : 'quad';
                 const imgsHtml = m.images.map(renderImageItem).join('');
                 const tagsHtml = (m.tags || []).map(t => `<span>${t}</span>`).join('');
 
-                return `
-                    <div class="moment-card" data-id="${m.id}">
+                const card = document.createElement('div');
+                card.className = 'moment-card';
+                card.dataset.id = m.id;
+                card.innerHTML = `
                         <div class="moment-images ${gridClass}">${imgsHtml}</div>
                         <div class="moment-text">${m.text}</div>
                         <div class="moment-meta">
@@ -628,12 +617,29 @@
                             </div>
                             <div class="moment-tags">${tagsHtml}</div>
                         </div>
-                    </div>
                 `;
-            }).join('');
+                card.addEventListener('click', () => openMomentModal(m.id));
 
-            columns.querySelectorAll('.moment-card').forEach(card => {
-                card.addEventListener('click', () => openMomentModal(card.dataset.id));
+                // 依次放入当前最矮的一列：顺序不变，且不会留下大块空白
+                let target = cols[0];
+                for (let i = 1; i < cols.length; i++) {
+                    if (cols[i].offsetHeight < target.offsetHeight) target = cols[i];
+                }
+                target.appendChild(card);
+            });
+        }
+
+        // 跨断点时重新分列（页面脚本会被 PJAX 重复执行，resize 监听只绑一次）
+        window.__momentsRefresh = function () {
+            if (!document.getElementById('momentsColumns')) return;
+            if (getColumnCount() !== currentColumnCount) renderMoments(currentCategory);
+        };
+        if (!window.__momentsResizeBound) {
+            window.__momentsResizeBound = true;
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => window.__momentsRefresh(), 200);
             });
         }
 
@@ -648,6 +654,7 @@
             const bar = document.getElementById('momentsFilterBar');
             tagCategories.forEach(tag => {
                 const count = countByTag(tag);
+                if (count === 0) return;
                 const btn = document.createElement('button');
                 btn.className = 'moments-filter-btn';
                 btn.dataset.category = tag;
