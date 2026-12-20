@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XueXue的小窝</title>
-    <link rel="stylesheet" href="css/style.css?v=20261127c">
+    <link rel="stylesheet" href="css/style.css?v=20261220b">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script src="js/fuse.min.js"></script>
 </head>
@@ -77,6 +77,17 @@
         <div class="container" id="latest">
             <h2>📝 最新创作</h2>
             <div class="featured-grid">
+                <div class="featured-item" data-movie-modal="terminator2" role="button" tabindex="0">
+                    <div class="featured-item-title">🎬 永不放弃希望——《终结者2》观后</div>
+                    <div class="featured-item-desc">液态金属特效与密集动作场面之外，T-800与小约翰的羁绊，让这部科幻经典拥有跨越时代的温度。</div>
+                    <div class="featured-item-foot">
+                        <div class="featured-item-tags">
+                            <span>🎬 观影笔记</span>
+                        </div>
+                        <span class="featured-item-time">2026-12-20</span>
+                    </div>
+                </div>
+
                 <div class="featured-item" data-movie-modal="lihongzhang" role="button" tabindex="0">
                     <div class="featured-item-title">📚 《李鸿章传》读书笔记</div>
                     <div class="featured-item-desc">梁启超借李鸿章一生功过，道出"时势造英雄，而非英雄造时势"——个人才具终究难破时代困局。</div>
@@ -88,7 +99,7 @@
                     </div>
                 </div>
 
-                <a href="about-growth.html" class="featured-item">
+                <a href="about-growth.html?story=xizao" class="featured-item">
                     <div class="featured-item-title">🛁 洗澡简史</div>
                     <div class="featured-item-desc">从平房的大澡盆、公共澡堂的踏板，到五楼阳台的排水孔，一段关于洗澡的童年记忆。</div>
                     <div class="featured-item-foot">
@@ -99,7 +110,7 @@
                     </div>
                 </a>
 
-                <a href="creation-thoughts.html" class="featured-item">
+                <a href="creation-thoughts.html?id=ai-decade" class="featured-item">
                     <div class="featured-item-title">我亲历的 AI 十年：它正在重构这个世界</div>
                     <div class="featured-item-desc">从AlphaGo到ChatGPT再到世界模型，十年亲历观察：AI正从智能竞赛走向如水电般无处不在的公共设施，重构产业格局与社会阶层。</div>
                     <div class="featured-item-foot">
@@ -110,7 +121,7 @@
                     </div>
                 </a>
 
-                <a href="creation-thoughts.html" class="featured-item">
+                <a href="creation-thoughts.html?id=shengpizi" class="featured-item">
                     <div class="featured-item-title">《生僻字》，并不生僻</div>
                     <div class="featured-item-desc">走红国风歌曲《生僻字》的歌词并非真正的生僻字，而是课本高频词汇——文化传播本就该在专业性与传唱度之间做出取舍。</div>
                     <div class="featured-item-foot">
@@ -132,7 +143,7 @@
                     </div>
                 </div>
 
-                <a href="creation-thoughts.html" class="featured-item">
+                <a href="creation-thoughts.html?id=zuowei" class="featured-item">
                     <div class="featured-item-title">褪去道德绑架，让座方显本心温度</div>
                     <div class="featured-item-desc">公共交通让座本是文明善意的传递，但当美德被异化为强制索取，便值得我们重新审视与思考。</div>
                     <div class="featured-item-foot">
@@ -155,18 +166,7 @@
                     </div>
                 </div>
 
-                <div class="featured-item" data-growth-story="dongguantou" role="button" tabindex="0">
-                    <div class="featured-item-title">🧸 东管头幼年旧事</div>
-                    <div class="featured-item-desc">丰台平房小社区里的幼年时光，一段关于邻里、恐惧与温热的童年回忆。</div>
-                    <div class="featured-item-foot">
-                        <div class="featured-item-tags">
-                            <span>🌱 成长经历</span>
-                        </div>
-                        <span class="featured-item-time">2026-08-20</span>
-                    </div>
-                </div>
-
-                <a href="creation-quotes.html" class="featured-item">
+                <a href="creation-quotes.html?quote=shechu" class="featured-item">
                     <div class="featured-item-title">💬 关于"社畜"的新解</div>
                     <div class="featured-item-desc">打工上班的人都不叫"社畜"了，应该叫"畜牲"——连"社"（社会生活）都没了，就剩"牲"（牲口）了。</div>
                     <div class="featured-item-foot">
@@ -232,17 +232,72 @@
         <!-- 精选作品 -->
         <div class="container" id="featured">
             <h2>🏆 精选作品</h2>
-            <div class="featured-grid">
-                <div class="featured-item featured-item-placeholder">
-                    <div class="featured-item-title">✨ 代表作持续累积中</div>
-                    <div class="featured-item-desc">这里将展示经过时间检验、最能代表我水准的沉淀内容。新创作的作品在沉淀与打磨后会逐步入选此处。</div>
+            <div class="featured-grid featured-works-grid">
+                <a href="about-growth.html?story=xizao" class="featured-item">
+                    <div class="featured-item-title">🛁 洗澡简史</div>
+                    <div class="featured-item-desc">从平房的大澡盆、公共澡堂的踏板，到五楼阳台的排水孔，一段关于洗澡的童年记忆。</div>
                     <div class="featured-item-foot">
                         <div class="featured-item-tags">
-                            <span>待填充</span>
+                            <span>🌱 成长经历</span>
                         </div>
-                        <span class="featured-item-time">敬请期待</span>
+                        <span class="featured-item-time">2026-11-09</span>
+                    </div>
+                </a>
+
+                <div class="featured-item" data-movie-modal="lihongzhang" role="button" tabindex="0">
+                    <div class="featured-item-title">📚 《李鸿章传》读书笔记</div>
+                    <div class="featured-item-desc">梁启超借李鸿章一生功过，道出“时势造英雄，而非英雄造时势”——个人才具终究难破时代困局。</div>
+                    <div class="featured-item-foot">
+                        <div class="featured-item-tags">
+                            <span>📚 读书笔记</span>
+                        </div>
+                        <span class="featured-item-time">2026-11-22</span>
                     </div>
                 </div>
+
+                <div class="featured-item" data-movie-modal="interstellar" role="button" tabindex="0">
+                    <div class="featured-item-title">🎬 是金子总能发光——《当幸福来敲门》观后</div>
+                    <div class="featured-item-desc">克里斯的逆袭绝非单纯努力的结果：天分才是突破困境的核心壁垒，努力为天赋赋能，终让微光成炬。</div>
+                    <div class="featured-item-foot">
+                        <div class="featured-item-tags">
+                            <span>🎬 观影笔记</span>
+                        </div>
+                        <span class="featured-item-time">2026-08-28</span>
+                    </div>
+                </div>
+
+                <a href="creation-thoughts.html?id=shengpizi" class="featured-item">
+                    <div class="featured-item-title">《生僻字》，并不生僻</div>
+                    <div class="featured-item-desc">歌词并非堆砌真正的生僻字，而是选用课本常见词汇——文化传播本就需要在专业性与传唱度之间取舍。</div>
+                    <div class="featured-item-foot">
+                        <div class="featured-item-tags">
+                            <span>💭 文化观察</span>
+                        </div>
+                        <span class="featured-item-time">2026-09-12</span>
+                    </div>
+                </a>
+
+                <div class="featured-item" data-growth-story="dongguantou" role="button" tabindex="0">
+                    <div class="featured-item-title">🧸 东管头幼年旧事</div>
+                    <div class="featured-item-desc">丰台平房小社区里的幼年时光，一段关于邻里、恐惧与温热的童年回忆。</div>
+                    <div class="featured-item-foot">
+                        <div class="featured-item-tags">
+                            <span>🌱 个人回忆</span>
+                        </div>
+                        <span class="featured-item-time">2026-08-20</span>
+                    </div>
+                </div>
+
+                <a href="creation-thoughts.html?id=ai-decade" class="featured-item">
+                    <div class="featured-item-title">我亲历的 AI 十年：它正在重构这个世界</div>
+                    <div class="featured-item-desc">从 AlphaGo 到 ChatGPT，再到世界模型，记录十年间 AI 从智能竞赛走向公共设施的观察与思考。</div>
+                    <div class="featured-item-foot">
+                        <div class="featured-item-tags">
+                            <span>💭 科技观察</span>
+                        </div>
+                        <span class="featured-item-time">2026-10-25</span>
+                    </div>
+                </a>
             </div>
         </div>
 
@@ -281,7 +336,7 @@
     <!-- 页脚 -->
     <footer class="footer">
         <p>&copy; 2026 XueXue喵 - 用心记录生活</p>
-        <p class="site-version">当前版本 v0.5.13-alpha · 最新更新 2026-12-13</p>
+        <p class="site-version">当前版本 v0.5.14-alpha · 最新更新 2026-12-20</p>
     </footer>
 
     <!-- 兴趣详情弹窗（与兴趣页共享 openInterestModal 逻辑） -->
@@ -363,7 +418,7 @@
         </div>
     </div>
 
-    <script src="js/script.js?v=20261127c"></script>
+    <script src="js/script.js?v=20261220b"></script>
     <script>(function() {
 
     // 幼年故事数据（首页直接读取弹窗）

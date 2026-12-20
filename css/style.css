@@ -1559,6 +1559,29 @@ p {
     margin-top: 1.25rem;                        /* 上边距：1.25rem */
 }
 
+/* 首页最新创作与精选作品：大屏三列，平板两列，手机单列。
+   提高选择器优先级，避免下方全局移动端 .featured-grid 单列规则提前覆盖两列布局。 */
+.main-content .featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.featured-works-grid .featured-item-title {
+    min-height: 2.8em;
+    -webkit-line-clamp: 2;
+}
+
+@media (max-width: 1024px) {
+    .main-content .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .main-content .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .featured-item {
     background: var(--bg-card);           /* 背景：卡片色 */
     border: 1px solid var(--border-color); /* 边框：灰色 */
@@ -1654,6 +1677,227 @@ p {
     font-size: 0.7rem;            /* 字体大小：0.7rem */
     white-space: nowrap;           /* 不换行 */
     flex-shrink: 0;                /* 不收缩 */
+}
+
+/* ============================================
+   首页作品卡片：书页揭幕 + 阅读线 + 指针柔光
+   只作用于最新创作与精选作品，不复用其他页面的上浮、缩放和弹入效果。
+   ============================================ */
+#latest .featured-item:not(.featured-item-placeholder),
+#featured .featured-item:not(.featured-item-placeholder) {
+    --home-pointer-x: 50%;
+    --home-pointer-y: 50%;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transform: none;
+    border-color: var(--border-color);
+    box-shadow: none;
+    -webkit-tap-highlight-color: rgba(var(--home-accent-rgb), 0.12);
+    transition: border-color 0.24s ease, background-color 0.24s ease;
+}
+
+#latest .featured-item:not(.featured-item-placeholder) {
+    --home-accent: #8be9ff;
+    --home-accent-rgb: 139, 233, 255;
+}
+
+#featured .featured-item:not(.featured-item-placeholder) {
+    --home-accent: #ffdc93;
+    --home-accent-rgb: 255, 220, 147;
+}
+
+#latest .featured-item:not(.featured-item-placeholder) > :not(.home-card-open-mark),
+#featured .featured-item:not(.featured-item-placeholder) > :not(.home-card-open-mark) {
+    position: relative;
+    z-index: 1;
+}
+
+#latest .featured-item:not(.featured-item-placeholder)::before,
+#featured .featured-item:not(.featured-item-placeholder)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(var(--home-spotlight-size, 240px) circle at var(--home-pointer-x) var(--home-pointer-y),
+        rgba(var(--home-accent-rgb), 0.22) 0%,
+        rgba(var(--home-accent-rgb), 0.09) 42%,
+        transparent 72%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+}
+
+/* 阅读进度线：只延伸线条，卡片本身保持原位。 */
+#latest .featured-item:not(.featured-item-placeholder)::after,
+#featured .featured-item:not(.featured-item-placeholder)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    right: 1rem;
+    z-index: 2;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        rgba(var(--home-accent-rgb), 0.2),
+        var(--home-accent) 18%,
+        var(--home-accent) 82%,
+        rgba(var(--home-accent-rgb), 0.2));
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+    transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+}
+
+.home-card-open-mark {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.6rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1px solid rgba(var(--home-accent-rgb), 0.28);
+    border-radius: 50%;
+    color: var(--home-accent);
+    background: rgba(12, 15, 22, 0.42);
+    font-size: 0.78rem;
+    line-height: 1;
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#latest .featured-item:not(.featured-item-placeholder) .featured-item-title,
+#featured .featured-item:not(.featured-item-placeholder) .featured-item-title {
+    padding-right: 1.5rem;
+    transition: color 0.2s ease;
+}
+
+#latest .featured-item:not(.featured-item-placeholder) .featured-item-desc,
+#featured .featured-item:not(.featured-item-placeholder) .featured-item-desc {
+    transition: color 0.24s ease;
+}
+
+/* 鼠标/悬停笔使用 hover-active；触屏使用 pointer-active 和入场后的 touch-intro。
+   键盘 focus-visible 复用同一反馈，不依赖鼠标。 */
+#latest .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible),
+#featured .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) {
+    border-color: rgba(var(--home-accent-rgb), 0.52);
+}
+
+#latest .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible)::before,
+#featured .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible)::before {
+    opacity: 1;
+}
+
+#latest .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible)::after,
+#featured .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible)::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+#latest .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) .home-card-open-mark,
+#featured .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) .home-card-open-mark {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+#latest .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) .featured-item-title,
+#featured .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) .featured-item-title {
+    color: var(--home-accent);
+}
+
+#latest .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) .featured-item-desc,
+#featured .featured-item:is(.home-card-hover-active, .home-card-pointer-active, .home-card-touch-intro, :focus-visible) .featured-item-desc {
+    color: #cbd3df;
+}
+
+#latest .featured-item:focus-visible,
+#featured .featured-item:focus-visible {
+    outline: 2px solid rgba(var(--home-accent-rgb), 0.78);
+    outline-offset: 3px;
+}
+
+/* 入场使用横向遮罩展开，不包含 translate 或 scale。 */
+#latest .home-card-motion-pending,
+#featured .home-card-motion-pending {
+    opacity: 0;
+}
+
+#latest .home-card-motion-reveal,
+#featured .home-card-motion-reveal {
+    animation: homeCardUnveil 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--home-card-delay, 0ms);
+}
+
+@keyframes homeCardUnveil {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* 触屏入场后自动展示一次完整的方案 A 反馈，柔光比持续按压时更克制。 */
+#latest .featured-item.home-card-touch-intro::before,
+#featured .featured-item.home-card-touch-intro::before {
+    opacity: 0.72;
+}
+
+@media (any-pointer: coarse) {
+    #latest .featured-item:not(.featured-item-placeholder),
+    #featured .featured-item:not(.featured-item-placeholder) {
+        --home-spotlight-size: 280px;
+    }
+}
+
+@media (max-width: 768px) {
+    #latest .home-card-motion-reveal,
+    #featured .home-card-motion-reveal {
+        animation-duration: 0.44s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #latest .featured-item:not(.featured-item-placeholder),
+    #featured .featured-item:not(.featured-item-placeholder),
+    #latest .featured-item::before,
+    #featured .featured-item::before,
+    #latest .featured-item::after,
+    #featured .featured-item::after,
+    #latest .featured-item .home-card-open-mark,
+    #featured .featured-item .home-card-open-mark,
+    #latest .featured-item .featured-item-title,
+    #featured .featured-item .featured-item-title,
+    #latest .featured-item .featured-item-desc,
+    #featured .featured-item .featured-item-desc {
+        transition: none !important;
+    }
+
+    #latest .featured-item::before,
+    #featured .featured-item::before {
+        display: none;
+    }
+
+    #latest .home-card-motion-pending,
+    #featured .home-card-motion-pending {
+        opacity: 1;
+        clip-path: none;
+    }
+
+    #latest .home-card-motion-reveal,
+    #featured .home-card-motion-reveal {
+        animation: none;
+    }
 }
 
 /* 兼容旧结构：精选作品模块仍使用 .featured-item-meta */
@@ -3825,20 +4069,34 @@ html.fh-transition-dissolve::view-transition-new(root) {
     
     .movie-modal-top {
         flex-direction: column;
+        min-width: 0;
     }
     
     .movie-modal-poster {
         flex: none;
-        width: 100%;
+        width: auto;
+        margin: 1.5rem 1.5rem 0;
         border-radius: 24px 24px 0 0;
     }
     
     .movie-modal-info {
+        min-width: 0;
+        margin: 0 1.5rem 1.5rem;
         padding: 1.5rem;
     }
     
     .movie-modal-header h2 {
+        flex-wrap: wrap;
         font-size: 1.5rem;
+    }
+
+    .movie-modal-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .movie-modal-meta span {
+        min-width: 0;
+        white-space: normal;
     }
     
     .movie-modal-bottom {

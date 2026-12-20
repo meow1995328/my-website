@@ -263,6 +263,12 @@
         function showList() {
             document.getElementById('thoughtDetailView').hidden = true;
             document.getElementById('thoughtListView').hidden = false;
+            // 从直达正文返回列表后移除 id，避免后续刷新或前进后退又强制打开正文。
+            var url = new URL(window.location.href);
+            if (url.searchParams.has('id')) {
+                url.searchParams.delete('id');
+                history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+            }
         }
 
         function init() {
@@ -286,6 +292,13 @@
             if (backBtn && backBtn.dataset.bound !== '1') {
                 backBtn.dataset.bound = '1';
                 backBtn.addEventListener('click', showList);
+            }
+
+            // 首页卡片使用 ?id=文章ID 直达正文；无参数时仍显示原文章列表。
+            var requestedId = new URLSearchParams(window.location.search).get('id');
+            if (requestedId) {
+                var requestedItem = window.THOUGHTS.find(function (item) { return item.id === requestedId; });
+                if (requestedItem) showDetail(requestedItem);
             }
         }
 

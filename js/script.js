@@ -43,6 +43,9 @@ window.reinitPageScripts = function() {
     // 初始化链接项动画
     initLinkItemsAnimation();
 
+    // 初始化首页作品卡片的书页揭幕与指针柔光
+    initHomeFeaturedMotion();
+
     // 初始化左侧导航栏高亮
     initSideNav();
 
@@ -358,6 +361,178 @@ function initLinkItemsAnimation() {
             this.style.transform = 'translateX(0)';
         });
     });
+}
+
+/**
+ * ============================================
+ * 首页作品卡片：书页揭幕 + 阅读线 + 指针柔光
+ * - 入场按当前网格列顺序错峰，每张卡只播放一次
+ * - 鼠标/可悬停笔追随柔光；触屏仅按下时反馈，不拦截点击或滚动
+ * - PJAX 重初始化前清理观察器、事件和动态装饰，避免重复绑定
+ * ============================================
+ */
+function initHomeFeaturedMotion() {
+    if (typeof window.__homeFeaturedMotionCleanup === 'function') {
+        window.__homeFeaturedMotionCleanup();
+    }
+    window.__homeFeaturedMotionCleanup = null;
+
+    const cards = Array.from(document.querySelectorAll(
+        '#latest .featured-item:not(.featured-item-placeholder), #featured .featured-item:not(.featured-item-placeholder)'
+    ));
+    if (cards.length === 0) return;
+
+    const controller = new AbortController();
+    const signal = controller.signal;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarsePointer = window.matchMedia('(any-pointer: coarse)');
+    const touchIntroTimers = new Map();
+    const pointerReleaseTimers = new Map();
+    let observer = null;
+
+    function clearTimer(timerMap, card) {
+        clearTimeout(timerMap.get(card));
+        timerMap.delete(card);
+    }
+
+    function clearMotionState(card) {
+        clearTimer(touchIntroTimers, card);
+        clearTimer(pointerReleaseTimers, card);
+        card.classList.remove(
+            'home-card-motion-pending',
+            'home-card-motion-reveal',
+            'home-card-hover-active',
+            'home-card-pointer-active',
+            'home-card-touch-intro'
+        );
+        card.style.removeProperty('--home-card-delay');
+    }
+
+    function showTouchIntro(card) {
+        if (!coarsePointer.matches || motionPreference.matches || !card.isConnected) return;
+        if (card.classList.contains('home-card-pointer-active')) return;
+        clearTimer(touchIntroTimers, card);
+        card.classList.add('home-card-touch-intro');
+        touchIntroTimers.set(card, setTimeout(() => {
+            card.classList.remove('home-card-touch-intro');
+            touchIntroTimers.delete(card);
+        }, 850));
+    }
+
+    function finishReveal(event) {
+        if (event.target !== event.currentTarget || event.animationName !== 'homeCardUnveil') return;
+        const card = event.currentTarget;
+        card.classList.remove('home-card-motion-reveal');
+        card.style.removeProperty('--home-card-delay');
+        if (event.type === 'animationend') showTouchIntro(card);
+    }
+
+    function setPointerPosition(card, event) {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+        card.style.setProperty('--home-pointer-x', `${x.toFixed(2)}%`);
+        card.style.setProperty('--home-pointer-y', `${y.toFixed(2)}%`);
+    }
+
+    cards.forEach(card => {
+        const openMark = document.createElement('span');
+        openMark.className = 'home-card-open-mark';
+        openMark.setAttribute('aria-hidden', 'true');
+        openMark.textContent = '↗';
+        card.appendChild(openMark);
+
+        card.addEventListener('animationend', finishReveal, { signal });
+        card.addEventListener('animationcancel', finishReveal, { signal });
+
+        card.addEventListener('pointerenter', event => {
+            if (motionPreference.matches || event.pointerType === 'touch') return;
+            if (event.pointerType === 'pen' && event.buttons !== 0) return;
+            setPointerPosition(card, event);
+            card.classList.add('home-card-hover-active');
+        }, { signal });
+
+        card.addEventListener('pointermove', event => {
+            if (motionPreference.matches) return;
+            if (event.pointerType === 'touch') {
+                // 手指按住后可跟随移动；浏览器开始滚动时会触发 pointercancel 并清除反馈。
+                if (card.classList.contains('home-card-pointer-active')) setPointerPosition(card, event);
+                return;
+            }
+            setPointerPosition(card, event);
+        }, { signal });
+
+        card.addEventListener('pointerdown', event => {
+            if (motionPreference.matches) return;
+            clearTimer(touchIntroTimers, card);
+            clearTimer(pointerReleaseTimers, card);
+            card.classList.remove('home-card-touch-intro');
+            setPointerPosition(card, event);
+            card.classList.add('home-card-pointer-active');
+        }, { signal });
+
+        card.addEventListener('pointerup', event => {
+            if (event.pointerType === 'touch') {
+                // 给轻点留出极短的柔光停留；不延迟 click、跳转或弹窗。
+                clearTimer(pointerReleaseTimers, card);
+                pointerReleaseTimers.set(card, setTimeout(() => {
+                    card.classList.remove('home-card-pointer-active');
+                    pointerReleaseTimers.delete(card);
+                }, 180));
+            } else {
+                card.classList.remove('home-card-pointer-active');
+            }
+        }, { signal });
+
+        card.addEventListener('pointercancel', () => {
+            clearTimer(pointerReleaseTimers, card);
+            card.classList.remove('home-card-pointer-active', 'home-card-hover-active');
+        }, { signal });
+
+        card.addEventListener('pointerleave', event => {
+            card.classList.remove('home-card-hover-active');
+            if (event.pointerType !== 'touch') card.classList.remove('home-card-pointer-active');
+        }, { signal });
+    });
+
+    if (!motionPreference.matches && 'IntersectionObserver' in window) {
+        cards.forEach(card => card.classList.add('home-card-motion-pending'));
+        observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const card = entry.target;
+                observer.unobserve(card);
+
+                const grid = card.parentElement;
+                const gridCards = Array.from(grid.children).filter(item => item.classList.contains('featured-item'));
+                const columns = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
+                const columnIndex = Math.max(0, gridCards.indexOf(card)) % columns;
+                card.style.setProperty('--home-card-delay', `${columnIndex * 75}ms`);
+                card.classList.remove('home-card-motion-pending');
+                card.classList.add('home-card-motion-reveal');
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        cards.forEach(card => observer.observe(card));
+    }
+
+    motionPreference.addEventListener('change', event => {
+        if (!event.matches) return;
+        if (observer) observer.disconnect();
+        cards.forEach(clearMotionState);
+    }, { signal });
+
+    window.__homeFeaturedMotionCleanup = function() {
+        controller.abort();
+        if (observer) observer.disconnect();
+        cards.forEach(card => {
+            clearMotionState(card);
+            const openMark = card.querySelector('.home-card-open-mark');
+            if (openMark) openMark.remove();
+            card.style.removeProperty('--home-pointer-x');
+            card.style.removeProperty('--home-pointer-y');
+        });
+    };
 }
 
 /**
@@ -990,6 +1165,32 @@ function initFamilyModal() {
 // ============================================
 
 const movieData = {
+    'terminator2': {
+        title: '🎬 终结者2：审判日',
+        subtitle: 'Terminator 2: Judgment Day',
+        image: 'images/movies/movie-Terminator 2-2.png',
+        fallbackImage: 'images/movies/movie-Terminator 2-1.png',
+        meta: [
+            '🎥 1991',
+            '🎬导演：詹姆斯·卡梅隆',
+            '✍️编剧：詹姆斯·卡梅隆 / 小威廉·威谢尔',
+            { text: '🎭主演：阿诺·施瓦辛格 / 琳达·汉密尔顿 / 爱德华·福隆 / 罗伯特·帕特里克', wide: true },
+            '📍地区：美国',
+            '🗣️语言：英语',
+            '📁类型：动作/科幻',
+            '⭐评分：豆瓣8.8'
+        ],
+        summary: '未来的人工智能“天网”派出液态金属机器人T-1000回到过去，追杀少年约翰·康纳；人类抵抗军则派回经过重新编程的T-800保护他。面对几乎不可摧毁的敌人，约翰、母亲莎拉与T-800并肩逃亡，并试图阻止“审判日”降临。',
+        thoughts: [
+            `“终结者”是我最爱的科幻片系列，其中《终结者2》又是整个系列中我最喜欢的一部。它打破了“首作出彩、续作毁经典”的惯常规律。它也是我看过的最早一部以“人工智能在未来脱离人类掌控、与人类发动全面战争”为题材的电影；同时影片还融入了时空穿越元素，如此新奇的设定给幼年的我带来了极大的震撼。`,
+            `《终结者2》的成功，首先在于出色的特效，作为一部上世纪90年代初的电影，片中使用了大量酷炫且富有想象力的电脑特效，比如T-1000机器人的液态金属变身，令人叹为观止。动作层面，影片有追车戏、肉搏战、枪战等密集的打斗，一场接着一场，令人精神紧绷，看完大呼过瘾。影片的叙事节奏也很好，没有一句废话，战斗与计谋环节衔接连贯，剧情展现完整且合理；两大机器人登场后，观众甚至一时分不清谁是正派、谁是反派，悬念感十足。此外，“未来科技战士保卫地球”的设定也相当超前。`,
+            `演技方面，四位主角的饰演都非常出色，爱德华（少年约翰）的情感真挚不做作；施瓦辛格（T-800）与帕特里克（T-1000）的动作戏都很精彩，帕特里克甚至在拍戏时刻意练出了奔跑时不张嘴呼吸的姿态，以此贴近机器人的状态，十分专业。琳达（莎拉·康纳）的表演张力十足，把历经磨难、坚韧果敢的母亲形象刻画得淋漓尽致。`,
+            `在影片传达的精神上，我认为它体现了<span class="review-highlight">永不放弃希望</span>这一主旨。虽然这个题材在励志电影中已被反复使用，但我看完仍很受鼓舞：面对敌人压倒性的实力，正派人物屡遭挫折却始终不曾退缩。T-800身负重创，开启备用能源再度起身迎战，这份永不服输的意志，最终帮助众人成功战胜了敌人。`,
+            `影片的感情戏主要围绕小约翰与T-800机器人展开，T-800原本只受程序控制、不懂人心，但在与小约翰并肩战斗的过程中，它逐渐理解了人类的情感，从单纯的杀戮机器转变为一个具有一定人性和自我意识的存在。最终在自毁之前，他说出了那句<span class="review-highlight">"I know now why you cry, but it's something I can never do."</span>，随后留下经典的“竖大拇指”镜头来鼓励小约翰。小约翰起初只把它当自己的“属下”或“工具”，而在日常相处中，逐渐对T-800形成了父亲般的依赖；结尾他大哭着不舍得T-800离开的情景，让我很受触动。另一条感情线是康纳与小约翰的母子线，母亲为了保护儿子想尽了办法，同样动人。影片幸好没有设置浮夸的爱情线——每逢大片里男女主角非要谈恋爱，我往往就看不下去了。`,
+            `跨越近四十年，《终结者2》依旧是科幻动作片中难以超越的标杆。既有震撼的视听场面，又藏着温暖厚重的内核，每次重温都能收获新的感动。`
+        ],
+        signature: 'XueXue<br>2026年12月20日'
+    },
     'interstellar': {
         title: '🎬 当幸福来敲门',
         subtitle: 'The Pursuit of Happyness',

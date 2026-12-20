@@ -306,6 +306,12 @@
             document.body.style.overflow = '';
         }
 
+        // 支持从首页等内容入口一次点击直达指定故事，如 about-growth.html?story=xizao
+        function openRequestedStory() {
+            const storyId = new URLSearchParams(window.location.search).get('story');
+            if (storyId && stories[storyId]) openStory(storyId);
+        }
+
         document.addEventListener('click', (e) => {
             const storyTag = e.target.closest('.tag-story');
             if (storyTag) {
@@ -333,9 +339,13 @@
             if (overlay) overlay.addEventListener('click', closeStory);
         };
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', __bindStoryClose);
+            document.addEventListener('DOMContentLoaded', () => {
+                __bindStoryClose();
+                openRequestedStory();
+            });
         } else {
             __bindStoryClose();
+            openRequestedStory();
         }
 })();</script>
     <script src="js/pjax.js?v=20261116a"></script>
